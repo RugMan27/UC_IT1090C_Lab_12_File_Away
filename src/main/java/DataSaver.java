@@ -38,14 +38,14 @@ public class DataSaver {
     }
 
     private static void saveData(ArrayList<ArrayList<String>> data, String fileName) {
-        try (FileWriter writer = new FileWriter(fileName)) {  // try-with-resources auto closes
+        try (FileWriter writer = new FileWriter(fileName)) {
 
             for (ArrayList<String> record : data) {
 
                 for (int i = 0; i < record.size(); i++) {
                     writer.append(record.get(i));
                     if (i < record.size() - 1) {
-                        writer.append(",");  // no trailing comma
+                        writer.append(",");
                     }
                 }
 
@@ -57,4 +57,5 @@ public class DataSaver {
             throw new RuntimeException(e);
         }
     }
+
 }
